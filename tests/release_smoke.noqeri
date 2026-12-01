@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+module meridian_test
+
+export function meridianSmoke(): bool {
+    let date = Date { year: 2028 as i32 month: 2 as u8 day: 29 as u8 }
+    let duration = Duration { seconds: 60 as i64 nanos: 0 as u32 }
+    return leapYear(2028 as i32) && daysInMonth(2028 as i32, 2 as u8) == 29 as u8 && dateValid(date) && durationValid(duration)
+}
