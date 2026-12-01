@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+module meridian
+
+record Date { year: i32 month: u8 day: u8 }
+record Duration { seconds: i64 nanos: u32 }
+
+export function leapYear(year: i32): bool { return (year % 400 as i32 == 0 as i32) || (year % 4 as i32 == 0 as i32 && year % 100 as i32 != 0 as i32) }
+export function daysInMonth(year: i32, month: u8): u8 { if month == 2 as u8 { if leapYear(year) { return 29 as u8 } return 28 as u8 } if month == 4 as u8 || month == 6 as u8 || month == 9 as u8 || month == 11 as u8 { return 30 as u8 } return 31 as u8 }
+export function dateValid(date: Date): bool { return date.month >= 1 as u8 && date.month <= 12 as u8 && date.day >= 1 as u8 && date.day <= daysInMonth(date.year, date.month) }
+export function durationValid(duration: Duration): bool { return duration.nanos < 1000000000 as u32 }
